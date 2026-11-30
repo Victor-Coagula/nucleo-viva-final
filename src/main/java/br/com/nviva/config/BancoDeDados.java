@@ -1,6 +1,7 @@
 package br.com.nviva.config;
 
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 
 import org.springframework.beans.factory.annotation.Value;
@@ -19,23 +20,28 @@ public class BancoDeDados {
 
     private final JdbcTemplate jdbc;
     private final BCryptPasswordEncoder codificador;
+    private final String adminUsuario;
+    private final String adminSenha;
+    private final String adminSenhaReset;
 
-    @Value("${app.admin.user:admin}")
-    private String adminUsuario;
-
-    @Value("${app.admin.password:}")
-    private String adminSenha;
-
-    public BancoDeDados(JdbcTemplate jdbc, BCryptPasswordEncoder codificador) {
+    public BancoDeDados(JdbcTemplate jdbc, BCryptPasswordEncoder codificador,
+                        @Value("${app.admin.user:admin}") String adminUsuario,
+                        @Value("${app.admin.password:}") String adminSenha,
+                        @Value("${app.admin.reset-password:}") String adminSenhaReset) {
         this.jdbc = jdbc;
         this.codificador = codificador;
+        this.adminUsuario = adminUsuario;
+        this.adminSenha = adminSenha;
+        this.adminSenhaReset = adminSenhaReset;
     }
 
     @PostConstruct
     public void iniciar() {
+        validarSenhaDeReset();
         jdbc.execute("PRAGMA journal_mode=WAL");
         criarTabelas();
         criarAdministradorInicial();
+        aplicarResetDeSenhaUmaVez();
         criarTextosPadrao();
     }
 
@@ -46,6 +52,11 @@ public class BancoDeDados {
               username TEXT UNIQUE NOT NULL,
               password_hash TEXT NOT NULL,
               role TEXT NOT NULL DEFAULT 'admin'
+            )""");
+        jdbc.execute("""
+            CREATE TABLE IF NOT EXISTS admin_password_resets (
+              username TEXT PRIMARY KEY,
+              reset_hash TEXT NOT NULL
             )""");
         jdbc.execute("""
             CREATE TABLE IF NOT EXISTS content (
@@ -88,13 +99,44 @@ public class BancoDeDados {
         if (total != null && total > 0) {
             return;
         }
-        if (adminSenha == null || adminSenha.isBlank()) {
+        String senhaInicial = adminSenha == null || adminSenha.isBlank() ? adminSenhaReset : adminSenha;
+        if (senhaInicial == null || senhaInicial.isBlank()) {
             throw new IllegalStateException(
-                "Defina app.admin.password no arquivo config/application.properties antes de iniciar o site.");
+                "Defina app.admin.password ou use APP_ADMIN_RESET_PASSWORD para criar o administrador inicial.");
         }
         String usuario = (adminUsuario == null || adminUsuario.isBlank()) ? "admin" : adminUsuario.trim();
         jdbc.update("INSERT INTO users(username,password_hash,role) VALUES(?,?,?)",
-            usuario, codificador.encode(adminSenha), "admin");
+            usuario, codificador.encode(senhaInicial), "admin");
+    }
+
+    private void validarSenhaDeReset() {
+        if (adminSenhaReset != null && !adminSenhaReset.isBlank() && adminSenhaReset.length() < 12) {
+            throw new IllegalStateException("APP_ADMIN_RESET_PASSWORD precisa ter pelo menos 12 caracteres.");
+        }
+    }
+
+    private void aplicarResetDeSenhaUmaVez() {
+        if (adminSenhaReset == null || adminSenhaReset.isBlank()) {
+            return;
+        }
+
+        String usuario = (adminUsuario == null || adminUsuario.isBlank()) ? "admin" : adminUsuario.trim();
+        List<String> hashesAplicados = jdbc.queryForList(
+            "SELECT reset_hash FROM admin_password_resets WHERE username=?", String.class, usuario);
+        if (hashesAplicados.stream().anyMatch(hash -> codificador.matches(adminSenhaReset, hash))) {
+            return;
+        }
+
+        String hash = codificador.encode(adminSenhaReset);
+        int atualizados = jdbc.update("UPDATE users SET password_hash=? WHERE username=?", hash, usuario);
+        if (atualizados == 0) {
+            Integer total = jdbc.queryForObject("SELECT COUNT(*) FROM users", Integer.class);
+            if (total != null && total > 0) {
+                throw new IllegalStateException("O usuário configurado em APP_ADMIN_USER não existe no banco.");
+            }
+            jdbc.update("INSERT INTO users(username,password_hash,role) VALUES(?,?,?)", usuario, hash, "admin");
+        }
+        jdbc.update("INSERT OR REPLACE INTO admin_password_resets(username,reset_hash) VALUES(?,?)", usuario, hash);
     }
 
     /** Textos que aparecem no site até serem alterados pelo painel. */

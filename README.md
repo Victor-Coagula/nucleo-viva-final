@@ -65,4 +65,9 @@ Para aplicar a configuração ao serviço existente:
 
 As alterações feitas no painel atualizam o banco e as fotos no disco do Render; elas **não criam commits no GitHub**.
 Alterações no código são publicadas no GitHub e, se o serviço estiver conectado ao repositório, podem disparar um novo deploy.
+
+### Recuperar uma senha administrativa esquecida
+
+Depois que o disco persistente estiver ativo, adicione temporariamente `APP_ADMIN_RESET_PASSWORD` nas variáveis do Render com uma senha nova de pelo menos 12 caracteres. Salvar a variável reinicia o serviço; entre com o usuário configurado em `APP_ADMIN_USER` e essa nova senha. Em seguida, remova `APP_ADMIN_RESET_PASSWORD` do Render. O sistema guarda apenas um hash para não reaplicar o reset em reinícios posteriores.
+
 Antes de divulgar fotos de crianças, confira as autorizações dos responsáveis.
