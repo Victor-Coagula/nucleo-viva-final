@@ -1,0 +1,13 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "java",
+      "name": "Núcleo Viva - Iniciar site",
+      "request": "launch",
+      "mainClass": "br.com.nviva.NucleoVivaApplication",
+      "projectName": "nucleo-viva",
+      "cwd": "${workspaceFolder}"
+    }
+  ]
+}

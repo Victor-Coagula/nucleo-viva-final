@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Núcleo Viva — esporte, lazer e convivência. www.nviva.com.br">
+<title>Núcleo Viva | www.nviva.com.br</title>
+<link rel="icon" type="image/jpeg" href="/logo.jpg">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<!-- Aba lateral: desliza da esquerda para a direita -->
+<aside id="sidebar" class="sidebar" aria-label="Programas do Núcleo Viva">
+  <div class="sidebar-head">
+    <img class="logo-card" src="/logo.jpg" alt="Núcleo Viva" class="sidebar-logo">
+    <button class="sidebar-close" id="sidebarClose" aria-label="Fechar aba lateral">✕</button>
+  </div>
+  <p class="sidebar-title">Nossos programas</p>
+  <nav class="side-nav">
+    <a href="#copa-talentos"><span class="dot">🏆</span>Copa Revelando Talentos</a>
+    <a href="#copa-amizade"><span class="dot">🤝</span>Copa da Amizade</a>
+    <a href="#festival-alegria"><span class="dot">🎉</span>Festival da Alegria</a>
+    <a href="#brincando-parque"><span class="dot">🌳</span>Brincando no Parque</a>
+    <a href="#ferias-clube"><span class="dot">🏊</span>De Férias no Clube</a>
+    <a href="#rua-da-gente"><span class="dot">🏘️</span>Rua da Gente</a>
+  </nav>
+  <a class="side-site" href="https://www.nviva.com.br" target="_blank" rel="noopener">www.nviva.com.br</a>
+</aside>
+<button class="side-handle" id="sideHandle" aria-controls="sidebar" aria-expanded="false"><span>PROGRAMAS</span></button>
+<div class="side-overlay" id="sideOverlay"></div>
+
+<div class="page">
+<header class="topbar">
+  <a class="brand" href="#inicio"><img class="logo-card" src="/logo.jpg" alt="Núcleo Viva"><span class="brand-text"><b>Núcleo Viva</b><small>www.nviva.com.br</small></span></a>
+  <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">☰</button>
+  <nav id="mainNav">
+    <a href="#inicio">Início</a><a href="#sobre">Sobre</a><a href="#programas">Programas</a>
+    <a href="#locais">Onde Estamos</a><a href="#galeria">Fotos</a><a href="#contato">Contato</a>
+    <a class="admin-link" href="#admin">Área Administrativa</a>
+  </nav>
+</header>
+<main>
+<section id="inicio" class="hero">
+ <div class="hero-content"><p class="eyebrow">ESPORTE • LAZER • CONVIVÊNCIA</p>
+ <h1>Viva o esporte,<br><em>viva a alegria.</em></h1><p id="heroSlogan" class="hero-slogan">Revelando talentos, celebrando a amizade e levando alegria para a rua da gente.</p>
+ <div class="hero-actions"><a class="btn" href="#programas">Conheça os programas</a><button class="btn btn-ghost" id="heroSideBtn">Abrir aba de programas</button></div></div>
+ <div class="hero-logo"><img class="logo-card" src="/logo.jpg" alt="Logo Núcleo Viva"></div>
+</section>
+
+<section id="sobre" class="section"><p class="eyebrow">QUEM SOMOS</p><h2 id="orgTitle">Núcleo Viva</h2><p id="aboutText" class="lead"></p></section>
+
+<section id="programas" class="section soft"><p class="eyebrow">O QUE FAZEMOS</p><h2>Nossos programas</h2>
+ <div class="program-grid">
+  <a class="program-card" href="#copa-talentos"><span>🏆</span><b>Copa Revelando Talentos</b></a>
+  <a class="program-card" href="#copa-amizade"><span>🤝</span><b>Copa da Amizade</b></a>
+  <a class="program-card" href="#festival-alegria"><span>🎉</span><b>Festival da Alegria</b></a>
+  <a class="program-card" href="#brincando-parque"><span>🌳</span><b>Brincando no Parque</b></a>
+  <a class="program-card" href="#ferias-clube"><span>🏊</span><b>De Férias no Clube</b></a>
+  <a class="program-card" href="#rua-da-gente"><span>🏘️</span><b>Rua da Gente</b></a>
+ </div>
+</section>
+
+<section id="copa-talentos" class="section program"><p class="eyebrow">COMPETIÇÃO</p><h2>Copa Revelando Talentos</h2><p>Datas, categorias e programação da copa que revela novos talentos.</p><div id="talentosEvents" class="event-grid"></div></section>
+<section id="copa-amizade" class="section program sky"><p class="eyebrow">INTEGRAÇÃO</p><h2>Copa da Amizade</h2><p>Jogos e encontros para celebrar a amizade e o respeito.</p><div id="amizadeEvents" class="event-grid"></div></section>
+<section id="festival-alegria" class="section program"><p class="eyebrow">FESTIVAL</p><h2>Festival da Alegria</h2><p>Atividades, apresentações e brincadeiras para toda a família.</p><div id="alegriaEvents" class="event-grid"></div></section>
+<section id="brincando-parque" class="section program sky"><p class="eyebrow">AO AR LIVRE</p><h2>Brincando no Parque</h2><p>Recreação e esporte nos parques da cidade.</p><div id="parqueEvents" class="event-grid"></div></section>
+<section id="ferias-clube" class="section program"><p class="eyebrow">TEMPORADA DE FÉRIAS</p><h2>De Férias no Clube</h2><p>Programação especial de férias com atividades no clube.</p><div id="feriasEvents" class="event-grid"></div></section>
+<section id="rua-da-gente" class="section program sky"><p class="eyebrow">NA COMUNIDADE</p><h2>Rua da Gente</h2><p>Esporte e lazer levados para as ruas dos bairros.</p><div id="ruaEvents" class="event-grid"></div></section>
+
+<section id="locais" class="section"><p class="eyebrow">ENCONTRE UMA UNIDADE</p><h2>Onde Estamos</h2><p>Consulte os locais de atividades cadastrados pela administração.</p><div id="locations" class="location-grid"></div></section>
+<section id="galeria" class="section soft"><p class="eyebrow">MOMENTOS NÚCLEO VIVA</p><h2>Galeria de Fotos</h2><div id="gallery" class="gallery-grid"></div></section>
+<section id="contato" class="section deep"><p class="eyebrow">FALE CONOSCO</p><h2>Contato</h2><div id="contactInfo" class="contact-list"></div></section>
+
+<section id="admin" class="section admin-section"><p class="eyebrow">ACESSO RESTRITO</p><h2>Área Administrativa</h2>
+ <div id="loginBox" class="admin-card"><p>Entre com seu usuário e senha para atualizar o site.</p><form id="loginForm"><label>Usuário<input name="username" required autocomplete="username"></label><label>Senha<input name="password" type="password" required autocomplete="current-password"></label><button class="btn" type="submit">Entrar no painel</button><p id="loginMsg" class="message"></p></form></div>
+ <div id="dashboard" class="dashboard hidden">
+  <div class="dashboard-head"><h3>Painel administrativo</h3><button id="logoutBtn" class="btn btn-outline">Sair</button></div>
+  <div class="tabs"><button class="tab active" data-tab="general">Dados do site</button><button class="tab" data-tab="events">Programação</button><button class="tab" data-tab="locations">Endereços</button><button class="tab" data-tab="photos">Fotos</button><button class="tab" data-tab="users" id="usersTab">Usuários</button><button class="tab" data-tab="password">Senha</button></div>
+  <div id="tab-general" class="tab-panel"><form id="generalForm" class="form-grid">
+   <label>Nome da instituição<input name="organization"></label><label>Subtítulo<input name="subtitle"></label><label class="wide">Frase de destaque<input name="slogan"></label><label class="wide">Sobre o Núcleo Viva<textarea name="about" rows="4"></textarea></label>
+   <label>E-mail<input name="email" type="email"></label><label>Telefone / WhatsApp<input name="phone"></label><label>Instagram (ex.: @perfil)<input name="instagram"></label><label>Site<input name="website"></label><button class="btn">Salvar informações</button></form></div>
+  <div id="tab-events" class="tab-panel hidden"><h3>Cadastrar programação</h3><form id="eventForm" class="form-grid">
+   <label>Programa<select name="festival"><option>Copa Revelando Talentos</option><option>Copa da Amizade</option><option>Festival da Alegria</option><option>Brincando no Parque</option><option>De Férias no Clube</option><option>Rua da Gente</option></select></label>
+   <label>Nome da atividade<input name="title" required></label><label>Data<input name="date" type="date"></label><label>Horário<input name="time" type="time"></label><label class="wide">Local<input name="location"></label><label class="wide">Descrição<textarea name="description" rows="3"></textarea></label>
+   <label class="wide">Foto da atividade<input id="eventPhoto" type="file" accept="image/*"></label><button class="btn">Cadastrar programação</button></form><div id="eventAdminList" class="admin-list"></div></div>
+  <div id="tab-locations" class="tab-panel hidden"><h3>Cadastrar local de atividades</h3><form id="locationForm" class="form-grid">
+   <label>Nome da unidade / responsável<input name="name" required></label><label>Cidade<input name="city"></label><label class="wide">Endereço completo<input name="address"></label><label>Telefone / WhatsApp<input name="phone"></label><label>Instagram<input name="instagram"></label><label class="wide">Observações<input name="notes"></label><button class="btn">Cadastrar endereço</button></form><div id="locationAdminList" class="admin-list"></div></div>
+  <div id="tab-photos" class="tab-panel hidden"><h3>Adicionar fotos à galeria</h3><form id="photoForm" class="form-grid">
+   <label>Título da foto<input name="title"></label><label>Categoria<input name="category" placeholder="Copa, festival, parque..."></label><label class="wide">Escolher imagem<input name="photo" type="file" accept="image/jpeg,image/png,image/webp,image/gif" required></label><button class="btn">Enviar foto</button></form><p class="hint">Imagens JPG, PNG, WEBP ou GIF de até 5 MB.</p><div id="photoAdminList" class="admin-list"></div></div>
+  <div id="tab-users" class="tab-panel hidden"><h3>Cadastrar acesso administrativo</h3><form id="userForm" class="form-grid"><label>Nome de usuário<input name="username" required minlength="3"></label><label>Senha inicial (mínimo 12 caracteres)<input name="password" type="password" minlength="12" required></label><label>Tipo de acesso<select name="role"><option value="teacher">Professor</option><option value="admin">Administrador</option></select></label><button class="btn">Criar acesso</button></form><p class="hint">Usuários administrativos podem atualizar conteúdo, programação, endereços e fotos. Administradores também podem criar e excluir acessos.</p><div id="userAdminList" class="admin-list"></div></div>
+  <div id="tab-password" class="tab-panel hidden"><h3>Alterar senha</h3><form id="passwordForm" class="form-grid"><label>Senha atual<input name="currentPassword" type="password" required></label><label>Nova senha (mínimo 12 caracteres)<input name="newPassword" type="password" minlength="12" required></label><button class="btn">Alterar senha</button></form></div>
+  <p id="adminMsg" class="message"></p>
+ </div>
+</section>
+</main>
+<footer><span class="foot-brand"><img class="logo-card" src="/logo.jpg" alt=""><b>Núcleo Viva</b></span><a href="https://www.nviva.com.br" target="_blank" rel="noopener">www.nviva.com.br</a></footer>
+</div>
+<script src="/app.js"></script>
+</body></html>

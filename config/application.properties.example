@@ -1,0 +1,6 @@
+# Copie este arquivo para config/application.properties e defina a senha.
+# NÃO publique o arquivo config/application.properties.
+
+# Usuário e senha do administrador inicial (criado na primeira vez que o site inicia)
+app.admin.user=admin
+app.admin.password=troque-esta-senha-por-uma-forte
