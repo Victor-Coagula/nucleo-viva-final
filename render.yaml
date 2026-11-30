@@ -3,17 +3,18 @@ services:
   - type: web
     name: nucleo-viva
     runtime: docker
-    plan: free
+    plan: starter
     healthCheckPath: /
     envVars:
       - key: APP_ADMIN_USER
         value: admin
       - key: APP_ADMIN_PASSWORD
         sync: false # o Render pede a senha na criação; use uma senha forte
-    # No plano free o disco é temporário: banco e fotos se perdem a cada reinício.
-    # Para guardar os dados, mude para um plano pago, descomente o bloco abaixo
-    # e adicione as variáveis DATA_DIR=/var/data/db e UPLOAD_DIR=/var/data/uploads.
-    # disk:
-    #   name: nucleo-viva-data
-    #   mountPath: /var/data
-    #   sizeGB: 1
+      - key: DATA_DIR
+        value: /var/data/db
+      - key: UPLOAD_DIR
+        value: /var/data/uploads
+    disk:
+      name: nucleo-viva-data
+      mountPath: /var/data
+      sizeGB: 1
