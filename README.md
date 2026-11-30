@@ -60,7 +60,7 @@ Para aplicar a configuração ao serviço existente:
 1. No Render Dashboard, abra o serviço `nucleo-viva`. Se ele for gerenciado por Blueprint, sincronize-o com o `render.yaml` deste repositório; caso contrário, aplique as mesmas opções manualmente.
 2. Selecione o plano Starter e adicione o disco `nucleo-viva-data`, montado em `/var/data` com 1 GB.
 3. Configure `DATA_DIR=/var/data/db` e `UPLOAD_DIR=/var/data/uploads` nas variáveis de ambiente.
-4. Configure `APP_ADMIN_USER=admin` e `APP_ADMIN_PASSWORD` no Render. Use uma senha forte e não a publique no GitHub.
+4. Configure `APP_ADMIN_USER=admin` e `APP_ADMIN_PASSWORD` no Render antes da primeira inicialização do banco. Use uma senha forte e não a publique no GitHub. Essa variável só cria o administrador quando ainda não existe usuário; alterá-la depois não redefine a senha de uma conta já criada.
 5. Salve e aguarde o deploy. Depois, abra a URL do serviço e entre em **Área Administrativa**. Use a aba **Senha** para trocar a senha depois do primeiro acesso.
 
 As alterações feitas no painel atualizam o banco e as fotos no disco do Render; elas **não criam commits no GitHub**.
