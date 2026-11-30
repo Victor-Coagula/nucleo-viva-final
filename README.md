@@ -29,7 +29,7 @@ Brincando no Parque, De Férias no Clube e Rua da Gente.
 ## Como abrir e rodar no VS Code (Windows)
 
 1. **Extraia o ZIP** (botão direito > *Extrair tudo*). O VS Code não abre arquivos .zip diretamente.
-2. Abra o VS Code > *Arquivo > Abrir Pasta* > escolha a pasta `nucleo_viva_java`.
+2. Abra o VS Code > *Arquivo > Abrir Pasta* > escolha a pasta extraída `Nucleo-Viva-final-30-11-2026`.
 3. Aceite instalar as extensões recomendadas (**Extension Pack for Java**). Se não aparecer o aviso,
    procure "Extension Pack for Java" na aba de extensões.
 4. Copie `config/application.properties.example` para `config/application.properties` e defina uma senha forte para o administrador inicial.
