@@ -18,10 +18,15 @@ import org.springframework.context.event.EventListener;
 @SpringBootApplication
 public class NucleoVivaApplication {
 
-    /** Pasta do banco de dados. */
-    public static final Path PASTA_DADOS = Path.of("data").toAbsolutePath();
-    /** Pasta onde ficam as fotos enviadas pela área administrativa. */
-    public static final Path PASTA_UPLOADS = Path.of("uploads").toAbsolutePath();
+    /** Pasta do banco de dados (na hospedagem, pode ser trocada pela variável DATA_DIR). */
+    public static final Path PASTA_DADOS = pasta("DATA_DIR", "data");
+    /** Pasta onde ficam as fotos enviadas pela área administrativa (variável UPLOAD_DIR). */
+    public static final Path PASTA_UPLOADS = pasta("UPLOAD_DIR", "uploads");
+
+    private static Path pasta(String variavel, String padrao) {
+        String valor = System.getenv(variavel);
+        return Path.of(valor == null || valor.isBlank() ? padrao : valor).toAbsolutePath();
+    }
 
     @Value("${server.port:3000}")
     private int porta;

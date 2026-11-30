@@ -1,0 +1,9 @@
+target/
+data/
+uploads/
+.mvn/
+.git/
+.vscode/
+config/
+*.zip
+ACESSO_AREA_ADMINISTRATIVA.txt

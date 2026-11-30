@@ -4,3 +4,4 @@ uploads/
 .mvn/
 config/application.properties
 ACESSO_AREA_ADMINISTRATIVA.txt
+*.zip
