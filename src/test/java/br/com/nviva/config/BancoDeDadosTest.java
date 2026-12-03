@@ -1,5 +1,6 @@
 package br.com.nviva.config;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -51,6 +52,46 @@ class BancoDeDadosTest {
         String hash = jdbc.queryForObject(
             "SELECT password_hash FROM users WHERE username='admin'", String.class);
         assertTrue(codificador().matches(SENHA_TROCADA, hash));
+    }
+
+    @Test
+    void bancoNovoTemEmailDeContatoESemSite() {
+        banco("nviva.sqlite", SENHA_INICIAL, "").iniciar();
+
+        assertEquals("felipe.ccarvalho@hotmail.com", conteudo("email"));
+        assertEquals("", conteudo("website"));
+    }
+
+    @Test
+    void bancoAntigoPerdeSiteAntigoEGanhaEmail() {
+        BancoDeDados banco = banco("nviva.sqlite", SENHA_INICIAL, "");
+        banco.iniciar();
+        JdbcTemplate jdbc = jdbc("nviva.sqlite");
+        jdbc.update("UPDATE content SET value='https://www.nviva.com.br' WHERE key='website'");
+        jdbc.update("UPDATE content SET value='' WHERE key='email'");
+
+        banco.iniciar();
+
+        assertEquals("felipe.ccarvalho@hotmail.com", conteudo("email"));
+        assertEquals("", conteudo("website"));
+    }
+
+    @Test
+    void contatosAlteradosPeloPainelSaoMantidos() {
+        BancoDeDados banco = banco("nviva.sqlite", SENHA_INICIAL, "");
+        banco.iniciar();
+        JdbcTemplate jdbc = jdbc("nviva.sqlite");
+        jdbc.update("UPDATE content SET value='https://outro.example' WHERE key='website'");
+        jdbc.update("UPDATE content SET value='outro@example.com' WHERE key='email'");
+
+        banco.iniciar();
+
+        assertEquals("outro@example.com", conteudo("email"));
+        assertEquals("https://outro.example", conteudo("website"));
+    }
+
+    private String conteudo(String chave) {
+        return jdbc("nviva.sqlite").queryForObject("SELECT value FROM content WHERE key=?", String.class, chave);
     }
 
     private BancoDeDados banco(String nomeArquivo, String senhaInicial, String senhaReset) {

@@ -35,6 +35,9 @@ public class BancoDeDados {
         this.adminSenhaReset = adminSenhaReset;
     }
 
+    private static final String EMAIL_DE_CONTATO = "felipe.ccarvalho@hotmail.com";
+    private static final String SITE_ANTIGO = "https://www.nviva.com.br";
+
     @PostConstruct
     public void iniciar() {
         validarSenhaDeReset();
@@ -147,12 +150,23 @@ public class BancoDeDados {
         padrao.put("slogan", "Revelando talentos, celebrando a amizade e levando alegria para a rua da gente.");
         padrao.put("about", "O Núcleo Viva promove atividades esportivas, recreativas e de convivência para crianças, "
             + "jovens e famílias. Atualize este texto pelo painel administrativo.");
-        padrao.put("email", "");
+        padrao.put("email", EMAIL_DE_CONTATO);
         padrao.put("phone", "");
         padrao.put("instagram", "");
-        padrao.put("website", "https://www.nviva.com.br");
+        padrao.put("website", "");
         padrao.forEach((chave, valor) ->
             jdbc.update("INSERT OR IGNORE INTO content(key,value) VALUES(?,?)", chave, valor));
+        atualizarContatosAntigos();
+    }
+
+    /**
+     * Ajusta bancos criados antes da troca dos contatos padrão: tira o endereço
+     * antigo do site e preenche o e-mail quando ele ainda está vazio.
+     * Valores alterados pelo painel administrativo não são tocados.
+     */
+    private void atualizarContatosAntigos() {
+        jdbc.update("UPDATE content SET value='' WHERE key='website' AND value=?", SITE_ANTIGO);
+        jdbc.update("UPDATE content SET value=? WHERE key='email' AND value=''", EMAIL_DE_CONTATO);
     }
 
     /** Todos os textos do site (nome, frase, contatos...). */
